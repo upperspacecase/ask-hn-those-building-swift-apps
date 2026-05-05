@@ -1,0 +1,22 @@
+Built and verified.
+
+**What shipped**
+- `app/page.tsx` — exactly four sections: hero (headline + subhead + CTA), Remotion `<Player />`, logo strip, footer nav. No forbidden sections.
+- `remotion/Demo.tsx` — 6-second loop: terminal types `swiftship build --release` → progress fills → simulator boots → app appears with build metrics + "Uploaded to TestFlight" toast. Sized to dominate the area below the hero.
+- `components/WaitlistForm.tsx` — IKEA-effect two-step inline form: Step 1 captures workflow (e.g. "Neovim + xcodebuild + xcrun simctl"), Step 2 collects email. Stores submissions in `localStorage` (no server, Vercel-serverless-safe).
+- `components/LogoStrip.tsx` — 7 monochrome SVG/text wordmarks (Neovim, Cursor, VS Code, Zed, fastlane, Tuist, sourcekit-lsp). Caption: "Designed to live alongside the tools you already trust" — honest framing (no fabricated customer logos).
+
+**Verification**
+- `npm run build` → compiled successfully, type checks pass, 4 static pages.
+- Production server returns HTTP 200, headline / form / logo caption all render server-side. Remotion player correctly client-renders.
+
+**Honesty notes (per CLAUDE.md rule #1)**
+- The marketing copy's "OBJECTIONS" answers (one-command builds, ASC API signing, etc.) are the *promise being tested*, not implemented behavior. The product doesn't exist — the page exists to measure if anyone signs up.
+- Replaced the mockup's customer-logo strip ("Stripe, Vercel, …") with editor/tool logos because we have no customers to claim. The mockup framing would have been fabricated social proof.
+- Skipped the cmo skill's recommended verbatim HN quotes because the radical-simplicity constraint forbids a testimonials section, and I won't fabricate quotes to fit.
+
+**Known limits**
+- Form posts to localStorage only. To actually run the test signal, you'll want to swap the `localStorage.setItem` line for a POST to a Vercel route / Resend / Plunk / Tally endpoint.
+- Footer's `/privacy`, `/terms`, GitHub URL are placeholders — wire them up before launch.
+
+To run: `npm run dev` (port 3000) or `npm run start` after `npm run build`.

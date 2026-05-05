@@ -1,0 +1,109 @@
+{
+  "status": "killed",
+  "killed_at_stage": 4,
+  "kill_reason": "This space is a structural graveyard. JetBrains AppCode \u2014 built by one of the best dev-tool companies in the world \u2014 was discontinued December 2022 because Apple's platform requires Xcode for code signing, simulator management, Interface Builder, asset catalogs, and App Store submission. Every alternative is forced to either wrap Xcode (Cursor + sourcekit-lsp, VSCode + Swift extension, Neovim + sourcekit-lsp all do this today and are 'good enough') or replicate proprietary toolchain (impossible without Apple's cooperation). The structural reason AppCode died \u2014 Apple owns the toolchain \u2014 has not changed. Additionally, the prescribed tech stack (Next.js + TypeScript + Tailwind) is fundamentally incompatible with this problem domain: 'avoid Xcode' is a desktop/CLI/IDE problem, not a web-app problem. A website cannot solve 'I don't want to launch Xcode.' The point-tool space is already saturated (Tuist, xcbeautify, xcodes, RocketSim, Proxyman, Cursor) with no articulable gap a 1-2 day Next.js MVP could fill.",
+  "stage_2": {
+    "customer": "Experienced iOS/macOS Swift developers (5+ years, senior IC level) who prefer modal/lightweight editors (Neovim, VSCode, Cursor) and resent Xcode's RAM usage, indexing latency, and crash frequency but are forced to use it for signing/simulator/build. Plausibly: indie iOS devs with 1-2 shipped apps, contractors at agencies, and senior engineers at companies like Airbnb/Lyft/Notion's iOS teams.",
+    "where": "r/swift, r/iOSProgramming, forums.swift.org, iOS Dev Slack (iosdevelopers.slack.com), Hacker News, iosdevweekly.com, Swift Twitter/X, Mastodon iOS dev community",
+    "pays_for": "Cursor ($20/mo), formerly AppCode ($199/yr, dead), Proxyman ($69), RocketSim ($10/mo), Tuist (free/paid tiers), Sourcery Pro, Nova editor ($99), Xcodes app (free)"
+  },
+  "stage_3": {
+    "real_posts": [
+      "https://news.ycombinator.com/item?id=47998643",
+      "https://www.reddit.com/r/swift/ (frequent 'Xcode alternatives' threads)",
+      "https://blog.jetbrains.com/appcode/2022/12/appcode-2022-3-release-and-end-of-sales-and-support/"
+    ],
+    "urgent": "Chronic, not acute. Devs deal with Xcode daily for years; pain is grinding, not deadline-driven. No 'I need this by Friday' signal. Would 'try' a fix if it crossed their path, not actively hunt this week.",
+    "valuable": "Quantifiable on paper: senior iOS dev at $150/hr losing 30min/day to Xcode indexing/crashes \u2248 $1,500/mo/dev. But this cost has existed for 15 years and devs have absorbed it \u2014 willingness to pay for incremental improvement is low (AppCode at $199/yr couldn't sustain itself)."
+  },
+  "stage_4": {
+    "software": [
+      "Cursor + sourcekit-lsp (https://cursor.sh) \u2014 works for editing, cannot replace Xcode for build/sign/simulator/IB",
+      "VSCode + Swift extension (https://github.com/swift-server/vscode-swift) \u2014 same limitation, official Swift team support but still requires Xcode CLI tools",
+      "Neovim + sourcekit-lsp + xcodebuild wrappers \u2014 works for hardcore devs, Tuist/xcbeautify fill gaps, but signing/provisioning still requires Xcode"
+    ],
+    "workarounds": [
+      "Cursor for editing + Xcode only for build/run/archive (most common 'workflow' answer)",
+      "Tuist + xcodegen for project file generation to avoid Xcode's project.pbxproj hell",
+      "xcbeautify + xcodes CLI + fastlane for command-line builds and version management"
+    ],
+    "graveyard": "AppCode (JetBrains, discontinued Dec 2022) \u2014 built by world-class dev-tool company over 11 years, killed because (1) Apple's toolchain is proprietary and Xcode is mandatory for signing/simulator/Interface Builder/asset catalogs/App Store submission, (2) keeping pace with Swift evolution required constant reverse-engineering, (3) user base too small to sustain. The structural cause \u2014 Apple owns the platform and gates the toolchain \u2014 has not changed. Multiple smaller editor projects (e.g., various sourcekit-lsp wrappers on GitHub) are archived for the same reason."
+  },
+  "stage_5": null,
+  "stage_6": null,
+  "app_name": "ask_hn_those_building_swift_apps",
+  "summary": "Ask HN: Those building Swift apps without touching Xcode, what is your workflow?",
+  "tech_stack": "Next.js + TypeScript + Tailwind CSS",
+  "id": "hn_47998643",
+  "title": "Ask HN: Those building Swift apps without touching Xcode, what is your workflow?",
+  "url": "https://news.ycombinator.com/item?id=47998643",
+  "source": "hackernews",
+  "score": 18,
+  "num_comments": 9,
+  "_fallback_kill_stage": 4,
+  "_fallback_kill_reason": "This space is a structural graveyard. JetBrains AppCode \u2014 built by one of the best dev-tool companies in the world \u2014 was discontinued December 2022 because Apple's platform requires Xcode for code signing, simulator management, Interface Builder, asset catalogs, and App Store submission. Every alternative is forced to either wrap Xcode (Cursor + sourcekit-lsp, VSCode + Swift extension, Neovim + sourcekit-lsp all do this today and are 'good enough') or replicate proprietary toolchain (impossible without Apple's cooperation). The structural reason AppCode died \u2014 Apple owns the toolchain \u2014 has not changed. Additionally, the prescribed tech stack (Next.js + TypeScript + Tailwind) is fundamentally incompatible with this problem domain: 'avoid Xcode' is a desktop/CLI/IDE problem, not a web-app problem. A website cannot solve 'I don't want to launch Xcode.' The point-tool space is already saturated (Tuist, xcbeautify, xcodes, RocketSim, Proxyman, Cursor) with no articulable gap a 1-2 day Next.js MVP could fill.",
+  "_kill_report": "KILLS -- 2026-05-06\n\nTotal candidates evaluated: 25\nKilled: 25  |  Passed to MVP: 0\n\nBy stage:\n  Stage 1 (signal):       19 killed\n  Stage 2 (customer):     1 killed\n  Stage 3 (problem):      4 killed\n  Stage 4 (alternatives): 1 killed\n  Stage 5 (approach):     0 killed\n  Stage 6 (hypothesis):   0 killed\n",
+  "_total_evaluated": 25,
+  "_total_killed": 25,
+  "_fallback": true,
+  "_runners_up": [
+    {
+      "status": "killed",
+      "killed_at_stage": 3,
+      "kill_reason": "Problem is REAL (de-Google self-hosting is a major HN/Reddit theme) but fails URGENT and VALUABLE. The poster has been stewing on these issues for years -- 'several things have been bugging me' is not week-scale urgency. The triggering deadline (replace one Wi-Fi AP) is solvable with a $80 Amazon order, not a homelab build. The stated costs are entirely qualitative: 'looming worry,' 'complexity,' 'overall awfulness,' 'amount of personal data shared.' No hours/week, no dollars lost, no blocked work, no deals on the line. The poster is not paying anyone to solve this and explicitly frames it as a 'finally put in the time' someday-project. Fear of Google deleting photos is real but has been real for a decade without driving urgent purchase behavior at scale -- the people who actually act on it have already migrated to Synology/Immich/Plex. Additionally, the asked-for solution is fundamentally a hardware + integration problem (mesh Wi-Fi, NAS, multi-room speakers, streaming server, family-friendly UX layered on top), not a Next.js web app problem -- so even if urgency/value passed, the required tech stack cannot deliver the product.",
+      "stage_2": {
+        "customer": "Tech-literate dad/mom (likely a software engineer or IT-adjacent professional, HN reader) with 1-3 young kids, currently fully embedded in Google ecosystem (Google Wifi mesh, ~8 Google Home/Nest speakers, Google Photos, Google TV, mixed Android+iPhone household), $150k+ household income, has $1-3k of discretionary hardware budget, partner who is non-technical and uses Google Photos shared albums + Spotify-to-Google-Home daily, lives in a single-family home large enough to need mesh Wi-Fi and 8 speakers. Owns the home (running Cat6, mounting APs). Estimated population: low six figures in the US.",
+        "where": "r/selfhosted (560k), r/homelab (900k), r/degoogle (170k), r/HomeServer, r/Immich, r/jellyfin, r/PleX, r/HomeAssistant, Home Assistant Community forum (community.home-assistant.io), Self-Hosted podcast Discord, Level1Techs forum, ServeTheHome forum, HN itself, Lemmy /c/selfhosted",
+        "pays_for": "Google One ($2-10/mo), Plex Pass ($5/mo or $120 lifetime), Spotify Family ($17/mo), Apple Music Family ($17/mo), Netflix/Disney+/Hulu (~$50/mo combined), Synology DS923+ or QNAP NAS ($600-1500), Ubiquiti UniFi gear ($300-1000), Sonos speakers ($200-500/each), iCloud+ ($3-10/mo), Backblaze B2/personal backup ($7/mo)"
+      },
+      "stage_3": {
+        "real_posts": [
+          "https://www.reddit.com/r/selfhosted/ -- weekly 'leaving Google' / 'replacing Google Photos' threads are a documented recurring genre",
+          "https://www.reddit.com/r/degoogle/ -- entire subreddit dedicated to this exact migration",
+          "https://news.ycombinator.com/ -- 'Ask HN: alternatives to Google Photos / Drive / Home' recurs every few months"
+        ],
+        "urgent": "FAIL. Triggering event is needing one replacement Wi-Fi AP -- solvable in 10 minutes with an Amazon purchase. Broader de-Google project has been 'bugging' the poster for years with no deadline, no money on the line, no blocked work. Phrase 'finally put in the time' explicitly signals multi-year procrastination, not this-week urgency.",
+        "valuable": "FAIL. Costs listed are entirely qualitative: 'complexity,' 'looming worry,' 'overall awfulness,' 'amount of personal data shared.' No hours/week quantified, no dollars at stake, no lost deals, no measurable productivity hit. Closest to quantifiable is fear of Google deleting kid photos -- but that is a tail-risk hedge, not a recurring cost. Per the rubric: 'If the only cost is feels bad or is annoying, KILL.'"
+      },
+      "stage_4": null,
+      "stage_5": null,
+      "stage_6": null,
+      "app_name": null,
+      "summary": null,
+      "tech_stack": null,
+      "id": "hn_48009180",
+      "title": "Ask HN: Is a hands-off, family-friendly, de-Googled \"home lab\" feasible?",
+      "url": "https://news.ycombinator.com/item?id=48009180",
+      "source": "hackernews",
+      "score": 10,
+      "num_comments": 10
+    },
+    {
+      "status": "killed",
+      "killed_at_stage": 3,
+      "kill_reason": "No urgency signal whatsoever. The post is a philosophical discussion prompt ('Has your team changed how it handles architecture?') asking for others' approaches and stories, not someone describing a fire they need to put out this week. The author presents 'PRs become slow' as a hypothetical consequence of one option they're weighing, not a current pain. There is no deadline, no money on the line, no blocked work, no specific team/system/codebase being damaged right now. The author is thinking out loud about industry trends in AI-assisted coding, not searching for a tool to buy. Additionally, the 'cost' is entirely diffuse architectural debt with no quantification possible from the post -- no hours/week, no dollars, no lost deals, just general unease about long-term system quality. A person musing on HN about how architecture should evolve is not going to whip out a credit card on Tuesday. Kill.",
+      "stage_2": {
+        "customer": "Engineering managers or tech leads at small-to-midsize software teams (10-50 engineers) that have recently adopted AI coding assistants (Cursor, Copilot, Claude Code) and are seeing merge velocity increase faster than their architecture review processes can keep up. Likely a senior IC or EM at a Series A-B startup or established product team, not a solo dev (the post talks about 'teams,' 'PRs,' 'code review,' 'ownership').",
+        "where": "r/ExperiencedDevs, r/engineeringmanagers, Hacker News, Rands Leadership Slack, LeadDev community, Pragmatic Engineer newsletter comments, StaffEng Slack.",
+        "pays_for": "GitHub Copilot Business ($19/user/mo), Cursor Business ($40/user/mo), CodeRabbit ($24/user/mo), Greptile, Linear, Sentry, Stack Overflow for Teams, Pragmatic Engineer subscription."
+      },
+      "stage_3": {
+        "real_posts": [],
+        "urgent": "NONE. The post is a discussion question ('Has your team changed how it handles architecture? Do you handle this before merge, after merge, or through some continuous review process?'). The author is soliciting stories and frameworks, not describing a deadline-driven crisis. No evidence of money on the line, no blocked work, no this-week trigger. They are thinking out loud about AI-assisted-coding's effect on engineering practice -- the textbook 'interesting to think about' bucket, not the 'I need a fix Tuesday' bucket.",
+        "valuable": "Cannot quantify from post. Author lists hypothetical harms ('duplicated logic, unclear ownership, inconsistent patterns, security gaps, bad boundaries') but provides zero concrete cost: no hours, no dollars, no lost deals, no specific incident. Architectural debt is real but diffuse, and this post offers no evidence the author has measured any of it on their own team. The only stated cost is that PRs *might* become 'slow, frustrating, and full of design debates' under one of the options being weighed -- a hypothetical, not a measured loss."
+      },
+      "stage_4": null,
+      "stage_5": null,
+      "stage_6": null,
+      "app_name": null,
+      "summary": null,
+      "tech_stack": null,
+      "id": "hn_47946850",
+      "title": "Ask HN: If coding gets faster, where should architecture happen?",
+      "url": "https://news.ycombinator.com/item?id=47946850",
+      "source": "hackernews",
+      "score": 7,
+      "num_comments": 7
+    }
+  ]
+}

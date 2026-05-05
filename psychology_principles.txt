@@ -1,0 +1,11 @@
+PRINCIPLE 1: Social Proof (in-group/tribal variant)
+  Why it fits: Senior Swift devs distrust marketing but trust verbatim words from other senior Swift devs — real quotes from HN/Reddit threads about Xcode pain prove "people like me feel this" without triggering their BS detector.
+  How to apply: Directly above the email input, render 3 verbatim quotes pulled from actual HN/Reddit threads (with real usernames + thread dates linked to source) of senior iOS devs naming Xcode's RAM/indexing/crash failures — no paraphrasing, no star-ratings, no "join 10,000 developers" counter (that pattern repels this audience).
+
+PRINCIPLE 2: Curiosity Gap
+  Why it fits: The "Ask HN: what's your workflow?" framing is already a curiosity-gap question — gating the actual answer behind email reframes signup as scratching their own itch ("what are my peers doing?") rather than committing to a product pitch.
+  How to apply: Show a partially redacted results table on the page — e.g., "Editor: ████ (47%) • Build: ████ (31%) • Sim: ████ (22%)" with a header "What 200+ senior iOS devs actually use" — and label the CTA "Unlock the full breakdown" so the email is framed as the key, not the ask.
+
+PRINCIPLE 3: IKEA Effect / Commitment & Consistency
+  Why it fits: This audience resents giving an email for nothing; letting them contribute their own one-line workflow first turns the page into a peer survey (legitimately on-brand for "Ask HN"), creates investment in the aggregated result, and converts the email field from a cold ask into "where do we send YOUR results."
+  How to apply: Two-step inline form — Step 1 is a single field "Your current Swift workflow (e.g., Neovim + xcodebuild + xcrun simctl)"; submitting it reveals Step 2 with the email field labeled "Email me the aggregated answers when 200 devs have responded" — same surface, no modal, no extra page.

@@ -1,0 +1,17 @@
+HOOK: Build, sign, and ship iOS apps without opening Xcode.
+
+SUBHEADLINE: For senior iOS developers who already live in Neovim, Cursor, or VSCode — and want their Swift work to feel the same.
+
+VALUE_PROP:
+One command builds, signs, and uploads to TestFlight.
+Simulator boots and attaches lldb straight from your terminal.
+sourcekit-lsp completion and SwiftUI previews stay in the editor you already use.
+
+CTA: Install the CLI
+
+SECONDARY_CTA: See the 90-second demo
+
+OBJECTIONS:
+- "This will break on the next Xcode release." — We wrap xcodebuild, simctl, and devicectl, with a CI matrix against the last three Xcode majors. When Apple shifts a flag, it's a CLI patch, not your weekend.
+- "Signing and capabilities still need the Xcode UI." — Provisioning is fetched via the App Store Connect API; entitlements stay in the `.entitlements` XML you already commit. No signing dialog, no Organizer window.
+- "I've tried xcodebuild + Tuist wrappers — asset catalogs, on-device deploy, and push entitlements killed it." — If your project builds headlessly in CI today, it builds here. Asset catalogs go through `actool`, on-device installs through `devicectl`, push entitlements through the same ASC API call as signing.
